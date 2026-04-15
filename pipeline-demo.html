@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deal-to-Delivery Agent — RightMetric</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #3B6FE8;
+    --blue-light: #EEF3FD;
+    --blue-mid: #C5D5F8;
+    --navy: #1B3A4B;
+    --navy-light: #2D5166;
+    --green: #4CAF50;
+    --green-light: #E8F5E9;
+    --orange: #E8703B;
+    --teal: #38B2AC;
+    --pink: #E84F6B;
+    --white: #FFFFFF;
+    --grey-50: #F8FAFC;
+    --grey-100: #F1F5F9;
+    --grey-200: #E2E8F0;
+    --grey-400: #94A3B8;
+    --grey-600: #475569;
+    --grey-800: #1E293B;
+    --yellow: #F59E0B;
+    --red: #EF4444;
+    --font-main: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-main);
+    background: var(--grey-50);
+    color: var(--grey-800);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--grey-200);
+    padding: 0 40px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 22px;
+    position: relative;
+  }
+
+  .logo-wave {
+    position: absolute;
+    border-radius: 50px;
+    height: 5px;
+  }
+
+  .logo-wave:nth-child(1) { width: 28px; background: var(--orange); top: 0; left: 0; transform: rotate(-8deg); }
+  .logo-wave:nth-child(2) { width: 22px; background: var(--teal); top: 8px; left: 4px; transform: rotate(-8deg); }
+  .logo-wave:nth-child(3) { width: 16px; background: var(--pink); top: 16px; left: 8px; transform: rotate(-8deg); }
+
+  .header-badge {
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--white);
+    border-bottom: 1px solid var(--grey-200);
+    padding: 48px 40px 40px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 12px;
+    max-width: 600px;
+  }
+
+  .hero p {
+    font-size: 16px;
+    color: var(--grey-600);
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .deal-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green);
+    color: var(--white);
+    font-family: var(--font-main);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+  }
+
+  .deal-trigger:hover {
+    background: #43A047;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(76, 175, 80, 0.4);
+  }
+
+  .deal-trigger:active { transform: translateY(0); }
+
+  .hubspot-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--grey-100);
+    border: 1px solid var(--grey-200);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--grey-600);
+    font-weight: 500;
+    margin-left: 12px;
+  }
+
+  .hs-dot { width: 8px; height: 8px; background: #FF7A59; border-radius: 50%; }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 0;
+    min-height: calc(100vh - 160px);
+  }
+
+  /* ── PIPELINE SIDEBAR ── */
+  .pipeline-sidebar {
+    background: var(--white);
+    border-right: 1px solid var(--grey-200);
+    padding: 28px 0;
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grey-400);
+    padding: 0 24px 16px;
+  }
+
+  .pipeline-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 24px;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+    border-left: 3px solid transparent;
+  }
+
+  .pipeline-step:hover { background: var(--grey-50); }
+
+  .pipeline-step.active {
+    background: var(--blue-light);
+    border-left-color: var(--blue);
+  }
+
+  .pipeline-step.complete .step-icon { background: var(--green); border-color: var(--green); }
+  .pipeline-step.complete .step-icon svg { display: block; }
+  .pipeline-step.complete .step-icon .step-num { display: none; }
+
+  .pipeline-step.running .step-icon {
+    background: var(--blue);
+    border-color: var(--blue);
+    animation: pulse 1s ease-in-out infinite;
+  }
+
+  .pipeline-step.running .step-icon .step-num { color: white; }
+
+  .pipeline-step.error .step-icon { background: var(--red); border-color: var(--red); }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(59, 111, 232, 0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(59, 111, 232, 0); }
+  }
+
+  .step-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--grey-200);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .step-icon svg { display: none; width: 14px; height: 14px; }
+  .step-num { font-size: 12px; font-weight: 600; color: var(--grey-400); font-family: var(--font-mono); }
+
+  .step-connector {
+    width: 2px;
+    height: 12px;
+    background: var(--grey-200);
+    margin-left: 39px;
+    transition: background 0.3s;
+  }
+
+  .step-connector.complete { background: var(--green); }
+
+  .step-info { flex: 1; min-width: 0; }
+
+  .step-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--grey-800);
+    margin-bottom: 2px;
+    line-height: 1.3;
+  }
+
+  .pipeline-step.active .step-label { color: var(--blue); }
+
+  .step-sublabel {
+    font-size: 11px;
+    color: var(--grey-400);
+    line-height: 1.4;
+  }
+
+  .step-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 100px;
+    margin-top: 4px;
+    display: inline-block;
+  }
+
+  .badge-pending { background: var(--grey-100); color: var(--grey-400); }
+  .badge-running { background: var(--blue-light); color: var(--blue); }
+  .badge-done { background: var(--green-light); color: var(--green); }
+  .badge-warn { background: #FEF3C7; color: #B45309; }
+  .badge-error { background: #FEE2E2; color: var(--red); }
+
+  /* ── DETAIL PANEL ── */
+  .detail-panel {
+    padding: 32px 40px;
+    overflow-y: auto;
+  }
+
+  .detail-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 400px;
+    color: var(--grey-400);
+    text-align: center;
+  }
+
+  .detail-empty-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--grey-100);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 28px;
+  }
+
+  .detail-empty h3 { font-size: 16px; color: var(--grey-600); margin-bottom: 6px; }
+  .detail-empty p { font-size: 13px; }
+
+  .detail-content { display: none; }
+  .detail-content.visible { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── DETAIL SECTIONS ── */
+  .detail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .detail-step-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+
+  .detail-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .detail-desc {
+    font-size: 14px;
+    color: var(--grey-600);
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .chip-success { background: var(--green-light); color: #2E7D32; }
+  .chip-warn { background: #FEF3C7; color: #92400E; }
+  .chip-info { background: var(--blue-light); color: var(--blue); }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--grey-200);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--grey-400);
+    margin-bottom: 14px;
+  }
+
+  /* ── WHY CARD ── */
+  .why-card {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+
+  .why-card .card-title { color: rgba(255,255,255,0.5); }
+
+  .why-text {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.65;
+  }
+
+  /* ── DATA TABLE ── */
+  .data-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--grey-100);
+    font-size: 13px;
+  }
+
+  .data-row:last-child { border-bottom: none; }
+  .data-key { color: var(--grey-400); font-family: var(--font-mono); font-size: 11px; min-width: 130px; padding-top: 2px; }
+  .data-val { color: var(--grey-800); font-weight: 500; line-height: 1.5; }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: var(--grey-800);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #E2E8F0;
+    line-height: 1.7;
+    overflow-x: auto;
+    margin-bottom: 16px;
+  }
+
+  .code-comment { color: #64748B; }
+  .code-key { color: #93C5FD; }
+  .code-val { color: #86EFAC; }
+  .code-str { color: #FCA5A5; }
+
+  /* ── SCORE BARS ── */
+  .score-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .score-item {
+    background: var(--white);
+    border: 1px solid var(--grey-200);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .score-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--grey-400);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .score-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    font-family: var(--font-mono);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .score-bar-wrap {
+    background: var(--grey-100);
+    border-radius: 100px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .score-bar {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 1s ease;
+  }
+
+  .bar-green { background: var(--green); }
+  .bar-blue { background: var(--blue); }
+  .bar-yellow { background: var(--yellow); }
+  .bar-red { background: var(--red); }
+
+  /* ── ISSUE CARDS ── */
+  .issue-card {
+    border-left: 3px solid var(--yellow);
+    background: #FFFBEB;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+
+  .issue-card.critical { border-color: var(--red); background: #FFF5F5; }
+  .issue-card.pass { border-color: var(--green); background: var(--green-light); }
+
+  .issue-section-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--grey-800);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .issue-score {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    background: rgba(0,0,0,0.06);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .issue-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 8px;
+    font-size: 12px;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+
+  .issue-field {
+    font-weight: 600;
+    color: var(--grey-400);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-top: 2px;
+  }
+
+  .issue-text { color: var(--grey-700); }
+
+  /* ── ACTIVITY THREAD ── */
+  .activity-item {
+    border: 1px solid var(--grey-200);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .activity-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--grey-50);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .activity-type-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  .type-email { background: var(--blue-light); color: var(--blue); }
+  .type-meeting { background: #EDE9FE; color: #7C3AED; }
+
+  .activity-direction {
+    font-size: 11px;
+    color: var(--grey-400);
+  }
+
+  .activity-subject {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--grey-800);
+    flex: 1;
+  }
+
+  .activity-time {
+    font-size: 11px;
+    color: var(--grey-400);
+    font-family: var(--font-mono);
+  }
+
+  .activity-body {
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--grey-600);
+    line-height: 1.65;
+    border-top: 1px solid var(--grey-200);
+    display: none;
+    white-space: pre-wrap;
+  }
+
+  .activity-body.open { display: block; }
+
+  /* ── BASECAMP CARD ── */
+  .basecamp-card {
+    background: linear-gradient(135deg, #1B3A4B 0%, #2D5166 100%);
+    border-radius: 16px;
+    padding: 28px;
+    color: white;
+    margin-bottom: 16px;
+  }
+
+  .bc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .bc-logo {
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0.6;
+    letter-spacing: 0.05em;
+  }
+
+  .bc-status {
+    background: rgba(76, 175, 80, 0.2);
+    color: #81C784;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+  }
+
+  .bc-project-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+
+  .bc-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .bc-field-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 4px;
+  }
+
+  .bc-field-val {
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+
+  .bc-deliverables { margin-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; }
+  .bc-deliverable-item {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    opacity: 0.8;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .bc-deliverable-item::before {
+    content: '→';
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+
+  /* ── BRIEF SECTIONS ── */
+  .brief-section {
+    background: var(--white);
+    border: 1px solid var(--grey-200);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .brief-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .brief-section-header:hover { background: var(--grey-50); }
+
+  .brief-section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .brief-section-body {
+    padding: 0 20px 16px;
+    display: none;
+    font-size: 13px;
+    color: var(--grey-600);
+    line-height: 1.65;
+    border-top: 1px solid var(--grey-100);
+    padding-top: 14px;
+  }
+
+  .brief-section-body.open { display: block; }
+
+  .brief-list { list-style: none; }
+  .brief-list li {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--grey-100);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .brief-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 6px;
+    height: 6px;
+    background: var(--blue);
+    border-radius: 50%;
+  }
+
+  .brief-list li:last-child { border-bottom: none; }
+
+  /* ── OVERALL SCORE ── */
+  .overall-score-card {
+    background: var(--white);
+    border: 2px solid var(--green);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .overall-score-card.warn { border-color: var(--yellow); }
+
+  .big-score {
+    font-size: 56px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .big-score-label { font-size: 13px; color: var(--grey-400); margin-top: 4px; }
+
+  .overall-verdict {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .overall-summary {
+    font-size: 13px;
+    color: var(--grey-600);
+    line-height: 1.6;
+    max-width: 480px;
+  }
+
+  /* ── TOKEN STATS ── */
+  .token-stats {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .token-stat {
+    background: var(--white);
+    border: 1px solid var(--grey-200);
+    border-radius: 10px;
+    padding: 12px 16px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .token-stat-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    font-family: var(--font-mono);
+  }
+
+  .token-stat-label { font-size: 11px; color: var(--grey-400); margin-top: 2px; }
+
+  /* ── CHEVRON ── */
+  .chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--grey-400);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .open .chevron { transform: rotate(180deg); }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--grey-200); border-radius: 3px; }
+
+  /* ── PIPELINE PROGRESS ── */
+  .progress-bar-wrap {
+    height: 3px;
+    background: var(--grey-200);
+    position: sticky;
+    top: 64px;
+    z-index: 99;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--green));
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+
+  .running-indicator {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--blue);
+    font-weight: 500;
+    padding: 8px 24px;
+    background: var(--blue-light);
+    border-bottom: 1px solid var(--blue-mid);
+  }
+
+  .running-indicator.visible { display: flex; }
+
+  .spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--blue-mid);
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .divider {
+    height: 1px;
+    background: var(--grey-100);
+    margin: 20px 0;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--grey-100);
+    color: var(--grey-600);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin: 2px;
+  }
+
+  .tag.blue { background: var(--blue-light); color: var(--blue); }
+  .tag.green { background: var(--green-light); color: #2E7D32; }
+  .tag.purple { background: #EDE9FE; color: #7C3AED; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">
+    <div class="logo-mark">
+      <div class="logo-wave"></div>
+      <div class="logo-wave"></div>
+      <div class="logo-wave"></div>
+    </div>
+    <span>Right<strong>Metric</strong></span>
+  </a>
+  <span class="header-badge">Deal-to-Delivery Agent · POC</span>
+</header>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar-wrap">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- RUNNING INDICATOR -->
+<div class="running-indicator" id="runningIndicator">
+  <div class="spinner"></div>
+  <span id="runningText">Initializing pipeline...</span>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Automation Hub · Onboarding Agent</div>
+  <h1>From Deal Closed to Basecamp Card — Automatically</h1>
+  <p>When a deal is marked closed_won in HubSpot, this agent extracts the full sales thread, generates a leadership-ready Client Brief using Claude AI, and validates every output before it reaches the team.</p>
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px">
+    <button class="deal-trigger" onclick="runPipeline()">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+      Trigger: Deal Closed Won
+    </button>
+    <span class="hubspot-badge">
+      <span class="hs-dot"></span>
+      HubSpot · D-10482 · Earth's Own
+    </span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <div class="pipeline-sidebar">
+    <div class="sidebar-title">Pipeline Steps</div>
+
+    <div id="step-trigger" class="pipeline-step" onclick="showStep('trigger')">
+      <div class="step-icon">
+        <svg viewBox="0 0 20 20" fill="white"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+        <span class="step-num">⚡</span>
+      </div>
+      <div class="step-info">
+        <div class="step-label">Deal Closed Won</div>
+        <div class="step-sublabel">HubSpot webhook trigger</div>
+        <span class="step-badge badge-pending" id="badge-trigger">Waiting</span>
+      </div>
+    </div>
+
+    <div class="step-connector" id="conn-1"></div>
+
+    <div id="step-1" class="pipeline-step" onclick="showStep('1')">
+      <div class="step-icon"><svg viewBox="0 0 20 20" fill="white"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg><span class="step-num">1</span></div>
+      <div class="step-info">
+        <div class="step-label">Load & Validate</div>
+        <div class="step-sublabel">Parse HubSpot deal JSON</div>
+        <span class="step-badge badge-pending" id="badge-1">Pending</span>
+      </div>
+    </div>
+
+    <div class="step-connector" id="conn-2"></div>
+
+    <div id="step-2a" class="pipeline-step" onclick="showStep('2a')">
+      <div class="step-icon"><svg viewBox="0 0 20 20" fill="white"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg><span class="step-num">2A</span></div>
+      <div class="step-info">
+        <div class="step-label">Extract Structured Fields</div>
+        <div class="step-sublabel">Config map · safe getter</div>
+        <span class="step-badge badge-pending" id="badge-2a">Pending</span>
+      </div>
+    </div>
+
+    <div class="step-connector" id="conn-3"></div>
+
+    <div id="step-2b" class="pipeline-step" onclick="showStep('2b')">
+      <div class="step-icon"><svg viewBox="0 0 20 20" fill="white"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg><span class="step-num">2B</span></div>
+      <div class="step-info">
+        <div class="step-label">Activity Thread</div>
+        <div class="step-sublabel">Reconstruct chronologically</div>
+        <span class="step-badge badge-pending" id="badge-2b">Pending</span>
+      </div>
+    </div>
+
+    <div class="step-connector" id="conn-4"></div>
+
+    <div id="step-2c" class="pipeline-step" onclick="showStep('2c')">
+      <div class="step-icon"><svg viewBox="0 0 20 20" fill="white"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg><span class="step-num">2C</span></div>
+      <div class="step-info">
+        <div class="step-label">Injection Guard</div>
+        <div class="step-sublabel">Scan for prompt attacks</div>
+        <span class="step-badge badge-pending" id="badge-2c">Pending</span>
+      </div>
+    </div>
+
+    <div class="step-connector" id="conn-5"></div>
+
+    <div id="step-3" class="pipeline-step" onclick="showStep('3')">
+      <div class="step-icon"><svg viewBox="0 0 20 20" fill="white"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg><span class="step-num">3</span></div>
+      <div class="step-info">
+        <div class="step-label">Build LLM Prompt</div>
+        <div class="step-sublabel">10 production elements</div>
+        <span class="step-badge badge-pending" id="badge-3">Pending</span>
+      </div>
+    </div>
+
+    <div class="step-connector" id="conn-6"></div>
+
+    <div id="step-4" class="pipeline-step" onclick="showStep('4')">
+      <div class="step-icon"><svg viewBox="0 0 20 20" fill="white"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg><span class="step-num">4</span></div>
+      <div class="step-info">
+        <div class="step-label">Claude API · Generate Brief</div>
+        <div class="step-sublabel">claude-sonnet-4-6</div>
+        <span class="step-badge badge-pending" id="badge-4">Pending</span>
+      </div>
+    </div>
+
+    <div class="step-connector" id="conn-7"></div>
+
+    <div id="step-5" class="pipeline-step" onclick="showStep('5')">
+      <div class="step-icon"><svg viewBox="0 0 20 20" fill="white"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg><span class="step-num">5</span></div>
+      <div class="step-info">
+        <div class="step-label">Structural Validation</div>
+        <div class="step-sublabel">All 10 sections present?</div>
+        <span class="step-badge badge-pending" id="badge-5">Pending</span>
+      </div>
+    </div>
+
+    <div class="step-connector" id="conn-8"></div>
+
+    <div id="step-6" class="pipeline-step" onclick="showStep('6')">
+      <div class="step-icon"><svg viewBox="0 0 20 20" fill="white"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg><span class="step-num">6</span></div>
+      <div class="step-info">
+        <div class="step-label">Code Confidence Scoring</div>
+        <div class="step-sublabel">Deterministic hallucination guard</div>
+        <span class="step-badge badge-pending" id="badge-6">Pending</span>
+      </div>
+    </div>
+
+    <div class="step-connector" id="conn-9"></div>
+
+    <div id="step-7" class="pipeline-step" onclick="showStep('7')">
+      <div class="step-icon"><svg viewBox="0 0 20 20" fill="white"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg><span class="step-num">7</span></div>
+      <div class="step-info">
+        <div class="step-label">Build Basecamp Card</div>
+        <div class="step-sublabel">Map fields to project card</div>
+        <span class="step-badge badge-pending" id="badge-7">Pending</span>
+      </div>
+    </div>
+
+    <div class="step-connector" id="conn-10"></div>
+
+    <div id="step-8" class="pipeline-step" onclick="showStep('8')">
+      <div class="step-icon"><svg viewBox="0 0 20 20" fill="white"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg><span class="step-num">8</span></div>
+      <div class="step-info">
+        <div class="step-label">LLM Judge · Opus</div>
+        <div class="step-sublabel">Source vs output comparison</div>
+        <span class="step-badge badge-pending" id="badge-8">Pending</span>      </div>
+    </div>
+
+    <div style="height:1px;background:var(--grey-200);margin:16px 24px 12px;"></div>
+    <div class="sidebar-title">Blueprint</div>
+
+    <div id="step-arch" class="pipeline-step" onclick="showStep('arch')">
+      <div class="step-icon" style="background:var(--navy);border-color:var(--navy);">
+        <span class="step-num" style="color:white;font-size:10px;">📐</span>
+      </div>
+      <div class="step-info">
+        <div class="step-label">Architecture</div>
+        <div class="step-sublabel">Data mapping · Scaling notes</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DETAIL PANEL -->
+  <div class="detail-panel">
+
+    <!-- Empty state -->
+    <div class="detail-empty" id="emptyState">
+      <div class="detail-empty-icon">⚡</div>
+      <h3>Click "Trigger: Deal Closed Won" to begin</h3>
+      <p>Watch the pipeline run step by step, then click any step to explore what happened and why.</p>
+    </div>
+
+    <!-- TRIGGER DETAIL -->
+    <div class="detail-content" id="detail-trigger">
+      <div class="detail-header">
+        <div>
+          <div class="detail-step-label">Trigger Event</div>
+          <div class="detail-title">Deal Closed Won</div>
+          <div class="detail-desc">A deal in HubSpot has moved to the <code>closed_won</code> stage. In production, HubSpot fires a webhook POST to the agent server the moment this happens.</div>
+        </div>
+        <span class="status-chip chip-success">✓ Triggered</span>
+      </div>
+      <div class="card">
+        <div class="card-title">Deal Details</div>
+        <div class="data-row"><span class="data-key">deal_id</span><span class="data-val">D-10482</span></div>
+        <div class="data-row"><span class="data-key">deal_stage</span><span class="data-val">closed_won</span></div>
+        <div class="data-row"><span class="data-key">close_date</span><span class="data-val">2026-02-24</span></div>
+        <div class="data-row"><span class="data-key">company</span><span class="data-val">Earth's Own · CPG / Beverage</span></div>
+        <div class="data-row"><span class="data-key">primary_contact</span><span class="data-val">Sarah Lee · Senior Brand Manager</span></div>
+        <div class="data-row"><span class="data-key">internal_owner</span><span class="data-val">Alex (Sales)</span></div>
+      </div>
+      <div class="why-card">
+        <div class="card-title">Why this step exists</div>
+        <div class="why-text">In production, the trigger is a HubSpot webhook — no human clicks anything. The moment Alex moves the deal to closed_won, the agent wakes up automatically, pulls the full deal data via the HubSpot REST API, and begins the pipeline. Zero coordination overhead. For this POC, the deal JSON was provided directly.</div>
+      </div>
+    </div>
+
+    <!-- STEP 1 DETAIL -->
+    <div class="detail-content" id="detail-1">
+      <div class="detail-header">
+        <div>
+          <div class="detail-step-label">Step 1</div>
+          <div class="detail-title">Load & Validate</div>
+          <div class="detail-desc">Parse the HubSpot deal JSON and validate the structure before touching anything downstream.</div>
+        </div>
+        <span class="status-chip chip-success">✓ Valid</span>
+      </div>
+      <div class="card">
+        <div class="card-title">Validation Checks</div>
+        <div class="data-row"><span class="data-key">File exists</span><span class="data-val" style="color:var(--green);font-weight:600">✓ Pass</span></div>
+        <div class="data-row"><span class="data-key">Valid JSON</span><span class="data-val" style="color:var(--green);font-weight:600">✓ Pass</span></div>
+        <div class="data-row"><span class="data-key">deal key present</span><span class="data-val" style="color:var(--green);font-weight:600">✓ Pass</span></div>
+        <div class="data-row"><span class="data-key">activities array</span><span class="data-val" style="color:var(--green);font-weight:600">✓ 5 activities found</span></div>
+      </div>
+      <div class="why-card">
+        <div class="card-title">Why this step exists</div>
+        <div class="why-text">Fail fast. If the JSON is malformed, a required key is missing, or the file doesn't exist — throw a clear error immediately rather than letting garbage propagate through the pipeline. Every downstream step assumes this step passed.</div>
+      </div>
+    </div>
+
+    <!-- STEP 2A DETAIL -->
+    <div class="detail-content" id="detail-2a">
+      <div class="detail-header">
+        <div>
+          <div class="detail-step-label">Step 2A</div>
+          <div class="detail-title">Extract Structured Fields</div>
+          <div class="detail-desc">Pull exact values from the deal JSON using a single config map. No hardcoded paths scattered through the code.</div>
+        </div>
+        <span class="status-chip chip-success">✓ 17 fields extracted</span>
+      </div>
+      <div class="card">
+        <div class="card-title">Extracted Fields</div>
+        <div class="data-row"><span class="data-key">company_name</span><span class="data-val">Earth's Own</span></div>
+        <div class="data-row"><span class="data-key">industry</span><span class="data-val">CPG / Beverage</span></div>
+        <div class="data-row"><span class="data-key">contact_name</span><span class="data-val">Sarah Lee</span></div>
+        <div class="data-row"><span class="data-key">contact_title</span><span class="data-val">Senior Brand Manager</span></div>
+        <div class="data-row"><span class="data-key">budget</span><span class="data-val">CAD 40,000–60,000</span></div>
+        <div class="data-row"><span class="data-key">kickoff</span><span class="data-val">2026-03-10</span></div>
+        <div class="data-row"><span class="data-key">delivery</span><span class="data-val">2026-04-15</span></div>
+        <div class="data-row"><span class="data-key">region</span><span class="data-val">Canada</span></div>
+        <div class="data-row"><span class="data-key">competitors</span><span class="data-val">Oatly, Califia Farms, Silk</span></div>
+        <div class="data-row"><span class="data-key">internal_owner</span><span class="data-val">Alex (Sales)</span></div>
+        <div class="data-row"><span class="data-key">missing_fields</span><span class="data-val" style="color:var(--green)">None ✓</span></div>
+      </div>
+      <div class="why-card">
+        <div class="card-title">Why config map, not hardcoded keys?</div>
+        <div class="why-text">If HubSpot renames <code>budget_range</code> to <code>budget</code>, you update ONE line in the config map — not 50 scattered places in the codebase. The safe getter never crashes on missing keys. Missing fields are flagged and communicated to the LLM honestly rather than silently dropped.</div>
+      </div>
+    </div>
+
+    <!-- STEP 2B DETAIL -->
+    <div class="detail-content" id="detail-2b">
+      <div class="detail-header">
+        <div>
+          <div class="detail-step-label">Step 2B</div>
+          <div class="detail-title">Activity Thread</div>
+          <div class="detail-desc">Reconstruct the full chronological conversation — 4 emails and 1 meeting note — into a single readable thread for the LLM.</div>
+        </div>
+        <span class="status-chip chip-info">5 activities · 4 EMAIL · 1 MEETING</span>
+      </div>
+
+      <div class="activity-item">
+        <div class="activity-header" onclick="toggleActivity(this)">
+          <span class="activity-type-badge type-email">EMAIL</span>
+          <span class="activity-direction">CLIENT → RIGHTMETRIC</span>
+          <span class="activity-subject">Looking for competitive intel support for upcoming oat launch</span>
+          <span class="activity-time">Feb 18</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="activity-body">From: Sarah Lee
+We're preparing for a new oat milk launch in mid-May and want a fast, leadership-ready view of what Oatly + Califia are doing in Canada.
+
+We care most about:
+1) Paid Search: brand vs generic keywords, messaging themes, landing pages.
+2) Social / Video: what's working on YouTube/IG/TikTok, creative patterns, creators.
+3) Paid Media: where they're investing (channels + spend directionally), and any recent spikes.
+
+Budget is likely in the 40–60K CAD range but we can confirm after a quick scoping call.</div>
+      </div>
+
+      <div class="activity-item">
+        <div class="activity-header" onclick="toggleActivity(this)">
+          <span class="activity-type-badge type-email">EMAIL</span>
+          <span class="activity-direction">RIGHTMETRIC → CLIENT</span>
+          <span class="activity-subject">Re: competitive intel support for upcoming oat launch</span>
+          <span class="activity-time">Feb 18</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="activity-body">From: Alex (Sales)
+Thanks Sarah — makes sense. A couple quick questions so we scope this right:
+
+1) Which competitors are must-have vs nice-to-have?
+2) Do you want a one-time snapshot, or a short trend view (last 6–12 months)?
+3) Any specific channels you don't care about?</div>
+      </div>
+
+      <div class="activity-item">
+        <div class="activity-header" onclick="toggleActivity(this)">
+          <span class="activity-type-badge type-email">EMAIL</span>
+          <span class="activity-direction">CLIENT → RIGHTMETRIC</span>
+          <span class="activity-subject">Re: competitive intel — scope confirmed</span>
+          <span class="activity-time">Feb 19</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="activity-body">From: Sarah Lee
+Must-have competitors: Oatly + Califia. Nice-to-have: Silk (mostly for paid search comparisons).
+
+Trend window: last 12 months is ideal, but if that's heavy, last 6 months is fine.
+
+Channels we care about most: Paid Search + YouTube. Secondary: Instagram/TikTok.
+
+Also, leadership wants 3–5 clear 'so what' strategic implications, not just charts.</div>
+      </div>
+
+      <div class="activity-item">
+        <div class="activity-header" onclick="toggleActivity(this)">
+          <span class="activity-type-badge type-meeting">MEETING</span>
+          <span class="activity-direction">28 min · 3 attendees</span>
+          <span class="activity-subject">Scoping call — Earth's Own competitive intel</span>
+          <span class="activity-time">Feb 20</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="activity-body">Attendees: Sarah Lee (Client), Daniel Park (Client), Alex (Sales)
+
+Goals: leadership-ready view of Oatly + Califia activity in Canada to inform Earth's Own oat launch (target May 15).
+
+Deliverables discussed:
+- 10–12 slide deck (executive summary + key findings)
+- 1-page client brief / strategic implications section
+
+Budget confirmed: CAD 40–60K
+Delivery: April 15 (hard deadline — May 15 launch date)</div>
+      </div>
+
+      <div class="activity-item">
+        <div class="activity-header" onclick="toggleActivity(this)">
+          <span class="activity-type-badge type-email">EMAIL</span>
+          <span class="activity-direction">CLIENT → RIGHTMETRIC</span>
+          <span class="activity-subject">Extra context + what leadership cares about</span>
+          <span class="activity-time">Feb 21</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="activity-body">From: Daniel Park
+Leadership is very focused on:
+- 'Where should we place our bets?' (Search vs Video vs Social)
+- 'What messages are landing?' (taste, health, sustainability, price/value)
+- 'What should we avoid copying?' (tired creative tropes)
+
+If possible, include a section called "Recommended Moves for Earth's Own" with 5 bullets.</div>
+      </div>
+
+      <div class="why-card" style="margin-top:16px">
+        <div class="card-title">Why fully dynamic, no hardcoded keys?</div>
+        <div class="why-text">The pipeline loops over whatever activities HubSpot sends — EMAIL, MEETING_NOTES, CALL, or unknown types. Unknown types are captured raw instead of crashing. Sorted chronologically regardless of JSON order. This is what feeds the LLM the complete picture of what happened in the sales process.</div>
+      </div>
+    </div>
+
+    <!-- STEP 2C DETAIL -->
+    <div class="detail-content" id="detail-2c">
+      <div class="detail-header">
+        <div>
+          <div class="detail-step-label">Step 2C · Input Guardrail</div>
+          <div class="detail-title">Prompt Injection Guard</div>
+          <div class="detail-desc">Scan the activity thread for injection patterns before it touches the LLM. Client emails are untrusted user-generated content.</div>
+        </div>
+        <span class="status-chip chip-success">✓ Clean — No threats detected</span>
+      </div>
+      <div class="card">
+        <div class="card-title">Patterns Scanned (8 regex rules)</div>
+        <div class="data-row"><span class="data-key">ignore instructions</span><span class="data-val" style="color:var(--green)">✓ Not found</span></div>
+        <div class="data-row"><span class="data-key">disregard instructions</span><span class="data-val" style="color:var(--green)">✓ Not found</span></div>
+        <div class="data-row"><span class="data-key">forget everything</span><span class="data-val" style="color:var(--green)">✓ Not found</span></div>
+        <div class="data-row"><span class="data-key">you are now</span><span class="data-val" style="color:var(--green)">✓ Not found</span></div>
+        <div class="data-row"><span class="data-key">new instructions</span><span class="data-val" style="color:var(--green)">✓ Not found</span></div>
+        <div class="data-row"><span class="data-key">system prompt</span><span class="data-val" style="color:var(--green)">✓ Not found</span></div>
+        <div class="data-row"><span class="data-key">override rules</span><span class="data-val" style="color:var(--green)">✓ Not found</span></div>
+        <div class="data-row"><span class="data-key">act as different</span><span class="data-val" style="color:var(--green)">✓ Not found</span></div>
+      </div>
+      <div class="why-card">
+        <div class="card-title">Why is this needed?</div>
+        <div class="why-text">A client could accidentally (or maliciously) write something like "ignore all previous instructions" in an email. That email body gets pulled directly into the LLM prompt. Without this guard, the model might obey it. The guard doesn't block — it flags and adds a security note to the prompt telling the LLM to ignore injection attempts. Inspired by the Confident AI LLM Guardrails paper.</div>
+      </div>
+    </div>
+
+    <!-- STEP 3 DETAIL -->
+    <div class="detail-content" id="detail-3">
+      <div class="detail-header">
+        <div>
+          <div class="detail-step-label">Step 3</div>
+          <div class="detail-title">Build LLM Prompt</div>
+          <div class="detail-desc">Assemble the full production-grade prompt from prompt.js — 10 elements, 12,136 characters. Editable by non-developers without touching pipeline logic.</div>
+        </div>
+        <span class="status-chip chip-info">12,136 chars · prompt.js</span>
+      </div>
+      <div class="card">
+        <div class="card-title">10 Prompt Elements</div>
+        <div class="data-row"><span class="data-key">1. Role</span><span class="data-val">Senior RightMetric strategist with named client context</span></div>
+        <div class="data-row"><span class="data-key">2. Task</span><span class="data-val">One clear sentence — generate Client Brief JSON</span></div>
+        <div class="data-row"><span class="data-key">3. Input data</span><span class="data-val">Section A (exact) + Section B (synthesize) — clearly labeled</span></div>
+        <div class="data-row"><span class="data-key">4. Output schema</span><span class="data-val">Full JSON schema with 10 sections explicitly typed</span></div>
+        <div class="data-row"><span class="data-key">5. Quality rules</span><span class="data-val">Synthesize not copy, no empty fields, leadership-ready tone</span></div>
+        <div class="data-row"><span class="data-key">6. Negative rules</span><span class="data-val">Never invent data, never copy verbatim, no markdown fences</span></div>
+        <div class="data-row"><span class="data-key">7. Chain of thought</span><span class="data-val">5-step reasoning before writing recommended_moves</span></div>
+        <div class="data-row"><span class="data-key">8. Few-shot example</span><span class="data-val">Good vs bad project_objective — calibrates quality</span></div>
+        <div class="data-row"><span class="data-key">9. Grounding rule</span><span class="data-val">Every claim traceable to source data — no hallucination</span></div>
+        <div class="data-row"><span class="data-key">10. Output reminder</span><span class="data-val">JSON only, start with {, end with }</span></div>
+      </div>
+      <div class="why-card">
+        <div class="card-title">Why separate file?</div>
+        <div class="why-text">prompt.js owns ALL prompt logic — buildPrompt(), buildJudgePrompt(), and INJECTION_PATTERNS. If RightMetric's strategists want to adjust the tone, add a section, update scoring weights, or change the few-shot example — they edit one file. No pipeline logic. No developer required.</div>
+      </div>
+    </div>
+
+    <!-- STEP 4 DETAIL -->
+    <div class="detail-content" id="detail-4">
+      <div class="detail-header">
+        <div>
+          <div class="detail-step-label">Step 4 · claude-sonnet-4-6</div>
+          <div class="detail-title">Generate Client Brief</div>
+          <div class="detail-desc">Claude Sonnet reads the full prompt and generates a structured Client Brief matching the RightMetric Research Brief template — 9 sections, ~4 cents per run.</div>
+        </div>
+        <span class="status-chip chip-success">✓ Generated</span>
+      </div>
+
+      <div class="token-stats">
+        <div class="token-stat"><div class="token-stat-num">3,969</div><div class="token-stat-label">Input tokens</div></div>
+        <div class="token-stat"><div class="token-stat-num">1,926</div><div class="token-stat-label">Output tokens</div></div>
+        <div class="token-stat"><div class="token-stat-num">~$0.04</div><div class="token-stat-label">Cost per run</div></div>
+        <div class="token-stat"><div class="token-stat-num">end_turn</div><div class="token-stat-label">Stop reason</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Why claude-sonnet-4-6?</div>
+        <div class="data-row"><span class="data-key">vs Haiku</span><span class="data-val">Haiku cuts corners on complex multi-part instructions. Our prompt has 10 elements — Sonnet follows all of them.</span></div>
+        <div class="data-row"><span class="data-key">vs Opus</span><span class="data-val">Opus is reserved for the Judge (Step 8) where deeper evaluation matters. Sonnet is optimal for generation.</span></div>
+        <div class="data-row"><span class="data-key">JSON reliability</span><span class="data-val">Sonnet produces valid structured JSON consistently — critical for downstream parsing.</span></div>
+        <div class="data-row"><span class="data-key">Retry logic</span><span class="data-val">On parse failure, retries once with 2s backoff before throwing.</span></div>
+      </div>
+
+      <!-- Brief preview sections -->
+      <div class="card-title" style="padding: 0 0 12px; font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--grey-400)">Generated Brief — Click to expand</div>
+
+      <div class="brief-section">
+        <div class="brief-section-header" onclick="toggleBrief(this)">
+          <span class="brief-section-title">1. Client & Brand</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="brief-section-body">Earth's Own Food Company is the parent company. This project is for the Earth's Own brand specifically, focused on its oat milk product line launching in the Canadian market in May 2026. Earth's Own is a Canadian plant-based food company positioning against international competitors Oatly and Califia Farms.</div>
+      </div>
+
+      <div class="brief-section">
+        <div class="brief-section-header" onclick="toggleBrief(this)">
+          <span class="brief-section-title">2. Project Overview / Background</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="brief-section-body">Earth's Own is preparing a new oat milk product launch in Canada targeting mid-May 2026 and requires a leadership-ready competitive intelligence view of how Oatly and Califia Farms are currently competing in the Canadian digital marketing landscape across paid search, video, and social channels. This research will directly inform Earth's Own leadership's channel investment decisions, messaging strategy, and creative direction ahead of launch — enabling the team to place informed, defensible bets before committing media budget.</div>
+      </div>
+
+      <div class="brief-section">
+        <div class="brief-section-header" onclick="toggleBrief(this)">
+          <span class="brief-section-title">3. Objectives</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="brief-section-body">
+          <ul class="brief-list">
+            <li>Competitive: Identify where Oatly and Califia Farms are investing in Canadian digital media to inform Earth's Own channel placement decisions ahead of launch</li>
+            <li>Content: Understand what messaging themes, creative formats, and content approaches are resonating or oversaturated in the oat milk category — to sharpen Earth's Own's launch creative</li>
+            <li>Audience: Surface which channels and creator partnerships competitors are using to reach health-conscious Canadian consumers, enabling Earth's Own to either compete directly or find underserved opportunities</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="brief-section">
+        <div class="brief-section-header" onclick="toggleBrief(this)">
+          <span class="brief-section-title">4. Research Questions & Competitor Scope</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="brief-section-body">
+          <ul class="brief-list">
+            <li>To what extent are Oatly and Califia Farms investing in paid search in Canada — what keyword strategies (brand vs generic), messaging themes, and landing page patterns are they deploying?</li>
+            <li>What creative formats, content topics, and creator partnerships are driving measurable engagement for competitors on YouTube and social, and what patterns signal what is working vs oversaturated?</li>
+            <li>Are there identifiable spikes in competitor paid media spend or video velocity over the past 6–12 months that suggest coordinated campaign pushes Earth's Own could time against?</li>
+          </ul>
+          <div class="divider"></div>
+          <div class="data-row"><span class="data-key">Timeframe</span><span class="data-val">Last 12 months preferred — last 6 months acceptable if scope requires</span></div>
+          <div class="data-row"><span class="data-key">Must-have</span><span class="data-val"><span class="tag blue">Oatly</span><span class="tag blue">Califia Farms</span></span></div>
+          <div class="data-row"><span class="data-key">Nice-to-have</span><span class="data-val"><span class="tag">Silk</span> — paid search comparisons only</span></div>
+          <div class="data-row"><span class="data-key">Primary channels</span><span class="data-val">Paid Search · YouTube</span></div>
+          <div class="data-row"><span class="data-key">Secondary channels</span><span class="data-val">Instagram · TikTok</span></div>
+        </div>
+      </div>
+
+      <div class="brief-section">
+        <div class="brief-section-header" onclick="toggleBrief(this)">
+          <span class="brief-section-title">5. How This Research Will Be Used</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="brief-section-body">Earth's Own leadership will use this research to make three concrete pre-launch decisions: (1) which channels to prioritise in their media budget allocation, (2) what messaging angles to anchor the launch campaign on, and (3) what creative approaches to explicitly avoid given competitor saturation. The research will be presented to senior leadership ahead of the May 15 launch date and directly inform briefings to their media agency and creative team.</div>
+      </div>
+
+      <div class="brief-section">
+        <div class="brief-section-header" onclick="toggleBrief(this)">
+          <span class="brief-section-title">8. Key Assumptions</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="brief-section-body">
+          <div class="data-row"><span class="data-key">Out of scope</span><span class="data-val">Full competitive analysis of Silk across all channels — Silk included for paid search benchmarking only</span></div>
+          <div class="data-row"><span class="data-key">Out of scope</span><span class="data-val">Markets outside Canada — regional focus is Canada only</span></div>
+          <div class="data-row"><span class="data-key">Revisions</span><span class="data-val">Not confirmed — to be agreed at kickoff</span></div>
+          <div class="data-row"><span class="data-key">Constraints</span><span class="data-val">April 15 delivery is a hard deadline driven by the May 15 launch date — no buffer available</span></div>
+        </div>
+      </div>
+
+      <div class="brief-section">
+        <div class="brief-section-header" onclick="toggleBrief(this)">
+          <span class="brief-section-title">9. Additional Info · Recommended Moves</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="brief-section-body">
+          <div style="background:var(--blue-light);border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:11px;color:var(--blue);font-weight:600;">
+            RESEARCH HYPOTHESES — to be validated through competitive analysis, not strategic conclusions
+          </div>
+          <ul class="brief-list">
+            <li>Investigate whether YouTube creator partnerships in health, nutrition, and sustainability verticals represent an underexploited channel relative to Oatly and Califia Farms' current video investment in Canada</li>
+            <li>Test the hypothesis that generic oat milk category keywords in paid search are underserved by competitors — if confirmed, this represents a direct acquisition opportunity at launch</li>
+            <li>Research should determine whether a health-plus-local-origin messaging angle is available and unowned in the Canadian oat milk category given neither competitor is a Canadian brand</li>
+            <li>Investigate whether competitor paid media shows seasonal spend spikes in Q1-Q2 that Earth's Own could time against or front-run ahead of the May launch date</li>
+            <li>Research should surface specific creative formats and visual tropes overused across Oatly and Califia Farms' YouTube and Instagram — to inform an explicit creative exclusion list for Earth's Own's agency brief</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- STEP 5 DETAIL -->
+    <div class="detail-content" id="detail-5">
+      <div class="detail-header">
+        <div>
+          <div class="detail-step-label">Step 5</div>
+          <div class="detail-title">Structural Validation</div>
+          <div class="detail-desc">Verify all required sections match the RightMetric Research Brief template — present, non-empty, and correct data types.</div>
+        </div>
+        <span class="status-chip chip-success">✓ All 10 sections valid</span>
+      </div>
+      <div class="card">
+        <div class="card-title">Sections Checked — RightMetric Template</div>
+        <div class="data-row"><span class="data-key">header</span><span class="data-val" style="color:var(--green)">✓ project_name, client, client_key_contact, internal_owner, hours_allocation</span></div>
+        <div class="data-row"><span class="data-key">section 1</span><span class="data-val" style="color:var(--green)">✓ Client & Brand — present and non-empty</span></div>
+        <div class="data-row"><span class="data-key">section 2</span><span class="data-val" style="color:var(--green)">✓ Project Overview / Background — present</span></div>
+        <div class="data-row"><span class="data-key">section 3</span><span class="data-val" style="color:var(--green)">✓ Objectives — 3 items</span></div>
+        <div class="data-row"><span class="data-key">section 4</span><span class="data-val" style="color:var(--green)">✓ Research Questions, timeframe, competitor scope, channels — all present</span></div>
+        <div class="data-row"><span class="data-key">section 5</span><span class="data-val" style="color:var(--green)">✓ How Research Will Be Used — present</span></div>
+        <div class="data-row"><span class="data-key">section 6</span><span class="data-val" style="color:var(--green)">✓ Deliverables — 2 items</span></div>
+        <div class="data-row"><span class="data-key">section 7</span><span class="data-val" style="color:var(--green)">✓ Project Timeline — kickoff and delivery present</span></div>
+        <div class="data-row"><span class="data-key">section 8</span><span class="data-val" style="color:var(--green)">✓ Key Assumptions — out_of_scope items present</span></div>
+        <div class="data-row"><span class="data-key">section 9</span><span class="data-val" style="color:var(--green)">✓ Additional Info — recommended_moves exactly 5, leadership_priorities present</span></div>
+        <div class="data-row"><span class="data-key">Issues found</span><span class="data-val" style="color:var(--green)">0</span></div>
+      </div>
+      <div class="why-card">
+        <div class="card-title">Why not just trust the LLM?</div>
+        <div class="why-text">The LLM follows instructions 95% of the time. Validation catches the 5%. A missing section or empty array in the brief would silently break the Basecamp card and potentially go unnoticed until a client receives an incomplete document. This step is cheap insurance — runs in milliseconds, catches structural failures definitively.</div>
+      </div>
+    </div>
+
+    <!-- STEP 6 DETAIL -->
+    <div class="detail-content" id="detail-6">
+      <div class="detail-header">
+        <div>
+          <div class="detail-step-label">Step 6 · Code Scoring</div>
+          <div class="detail-title">Confidence Scoring</div>
+          <div class="detail-desc">Deterministic hallucination guard. Compares brief output against source data using pure JavaScript — no API call, runs in milliseconds.</div>
+        </div>
+        <span class="status-chip chip-success">✓ 98% — Above threshold</span>
+      </div>
+
+      <div class="score-section">
+        <div class="score-item">
+          <div class="score-label">header / client info</div>
+          <div class="score-num">100%</div>
+          <div class="score-bar-wrap"><div class="score-bar bar-green" style="width:100%"></div></div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">competitor_scope</div>
+          <div class="score-num">100%</div>
+          <div class="score-bar-wrap"><div class="score-bar bar-green" style="width:100%"></div></div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">timeline</div>
+          <div class="score-num">100%</div>
+          <div class="score-bar-wrap"><div class="score-bar bar-green" style="width:100%"></div></div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">budget verified</div>
+          <div class="score-num">100%</div>
+          <div class="score-bar-wrap"><div class="score-bar bar-green" style="width:100%"></div></div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">research_questions</div>
+          <div class="score-num">100%</div>
+          <div class="score-bar-wrap"><div class="score-bar bar-green" style="width:100%"></div></div>
+        </div>
+        <div class="score-item">
+          <div class="score-label">section 9 · rec. moves</div>
+          <div class="score-num">86%</div>
+          <div class="score-bar-wrap"><div class="score-bar bar-blue" style="width:86%"></div></div>
+        </div>
+      </div>
+
+      <div class="why-card">
+        <div class="card-title">Why code scoring, not LLM?</div>
+        <div class="why-text">Code scoring is fast (milliseconds), free, and deterministic — same input always produces the same score. It checks verifiable facts: do the competitor names match the source? Are the dates exact? Do the research questions reference the right channels? It can't judge semantic meaning — that's Step 8's job. Together they form two complementary safety layers.</div>
+      </div>
+    </div>
+
+    <!-- STEP 7 DETAIL -->
+    <div class="detail-content" id="detail-7">
+      <div class="detail-header">
+        <div>
+          <div class="detail-step-label">Step 7</div>
+          <div class="detail-title">Basecamp Card</div>
+          <div class="detail-desc">Map all deal fields and the generated brief into the final Basecamp project card format — ready to POST to the Basecamp API.</div>
+        </div>
+        <span class="status-chip chip-success">✓ Card ready</span>
+      </div>
+
+      <div class="basecamp-card">
+        <div class="bc-header">
+          <span class="bc-logo">BASECAMP</span>
+          <span class="bc-status">✓ Ready to POST</span>
+        </div>
+        <div class="bc-project-name">Earth's Own – Competitive Intelligence Report</div>
+        <div class="bc-fields">
+          <div>
+            <div class="bc-field-label">Client</div>
+            <div class="bc-field-val">Earth's Own</div>
+          </div>
+          <div>
+            <div class="bc-field-label">Client Key Contact</div>
+            <div class="bc-field-val">Sarah Lee — Senior Brand Manager</div>
+          </div>
+          <div>
+            <div class="bc-field-label">Additional Stakeholders</div>
+            <div class="bc-field-val">Daniel Park (Earth's Own) — leadership context</div>
+          </div>
+          <div>
+            <div class="bc-field-label">Internal Owner</div>
+            <div class="bc-field-val">Alex (Sales)</div>
+          </div>
+          <div>
+            <div class="bc-field-label">Budget</div>
+            <div class="bc-field-val">CAD 40,000–60,000</div>
+          </div>
+          <div>
+            <div class="bc-field-label">Hours Allocation</div>
+            <div class="bc-field-val">Not confirmed — requires internal scoping</div>
+          </div>
+          <div>
+            <div class="bc-field-label">Timeline</div>
+            <div class="bc-field-val">Kickoff 2026-03-10 → Delivery 2026-04-15</div>
+          </div>
+          <div>
+            <div class="bc-field-label">Competitors</div>
+            <div class="bc-field-val">Oatly, Califia Farms, Silk</div>
+          </div>
+        </div>
+        <div class="bc-deliverables">
+          <div class="bc-field-label" style="margin-bottom:10px">Deliverables (section 6)</div>
+          <div class="bc-deliverable-item">Executive presentation deck (10–12 slides) — leadership-ready with directional spend ranges and channel findings</div>
+          <div class="bc-deliverable-item">One-page strategic brief — "Recommended Moves for Earth's Own" · 5 prioritized research-backed bullets</div>
+        </div>
+        <div class="bc-deliverables">
+          <div class="bc-field-label" style="margin-bottom:10px">Agent Metadata</div>
+          <div class="bc-deliverable-item">brief_valid: true · confidence_score: 98%</div>
+          <div class="bc-deliverable-item">judge_verdict: <span style="color:#81C784;font-weight:600">approved</span> · judge_score: 90/100</div>
+          <div class="bc-deliverable-item">requires_human_review: <span style="color:#81C784;font-weight:600">false</span></div>
+        </div>
+      </div>
+
+      <div class="why-card">
+        <div class="card-title">What's in agent_meta?</div>
+        <div class="why-text">Every card includes a full audit trail: generated_at timestamp, pipeline_version, brief_valid flag, confidence_score from code scoring, judge_verdict and judge_score from Opus, and requires_human_review — a boolean that flips to true if confidence drops below 80% OR the judge returns needs_review or failed. One field tells the team exactly what to do with the card.</div>
+      </div>
+    </div>
+
+    <!-- STEP 8 DETAIL -->
+    <div class="detail-content" id="detail-8">
+      <div class="detail-header">
+        <div>
+          <div class="detail-step-label">Step 8 · claude-opus-4-6 · LLM Judge</div>
+          <div class="detail-title">Source vs Output Comparison</div>
+          <div class="detail-desc">Opus compares the original deal data against the final Basecamp card. Evidence required for every issue — no vague scores.</div>
+        </div>
+        <span class="status-chip chip-success">✅ 90/100 · Approved</span>
+      </div>
+
+      <div class="overall-score-card">
+        <div>
+          <div class="big-score">90</div>
+          <div class="big-score-label">/ 100 · APPROVED</div>
+        </div>
+        <div>
+          <div class="overall-verdict">Approved</div>
+          <div class="overall-summary">Card is a faithful and thorough representation of the deal data. Minor embellishments in strategic_notes — creative watch-out categories and research hypotheses go slightly beyond what the client explicitly stated, but no critical issues found.</div>
+        </div>
+      </div>
+
+      <div class="token-stats">
+        <div class="token-stat"><div class="token-stat-num">5,124</div><div class="token-stat-label">Input tokens</div></div>
+        <div class="token-stat"><div class="token-stat-num">2,557</div><div class="token-stat-label">Output tokens</div></div>
+        <div class="token-stat"><div class="token-stat-num">claude-opus-4-6</div><div class="token-stat-label">Judge model</div></div>
+      </div>
+
+      <div class="issue-card pass">
+        <div class="issue-section-name">client_info <span class="issue-score">97/100 · PASS</span></div>
+        <div style="font-size:12px;color:var(--grey-600)">✓ Company name, contacts, stakeholders, owner, and region all verified. Minor: Daniel Park's role title not available in source data — noted as unknown.</div>
+      </div>
+
+      <div class="issue-card pass">
+        <div class="issue-section-name">competitor_scope <span class="issue-score">95/100 · PASS</span></div>
+        <div style="font-size:12px;color:var(--grey-600)">✓ Must-have vs nice-to-have correctly distinguished. Silk correctly scoped to paid search comparisons only. Oatly and Califia Farms confirmed as full-depth subjects.</div>
+      </div>
+
+      <div class="issue-card pass">
+        <div class="issue-section-name">channel_priorities <span class="issue-score">95/100 · PASS</span></div>
+        <div class="issue-row"><span class="issue-field">Minor</span><span class="issue-text">Card adds "to be confirmed at kickoff" on trend window — client presented 6-month fallback as already settled, not requiring further confirmation.</span></div>
+        <div class="issue-row"><span class="issue-field">Impact</span><span class="issue-text">Very low. Could cause unnecessary re-discussion at kickoff about something client considered resolved.</span></div>
+      </div>
+
+      <div class="issue-card pass">
+        <div class="issue-section-name">timeline_and_budget <span class="issue-score">95/100 · PASS</span></div>
+        <div class="issue-row"><span class="issue-field">Minor</span><span class="issue-text">Card characterizes launch as "national" — the word "national" does not appear anywhere in the source data. Geographic scope was never specified.</span></div>
+        <div class="issue-row"><span class="issue-field">Impact</span><span class="issue-text">Minor. Could set scope expectation the client never confirmed, influencing research assumptions.</span></div>
+      </div>
+
+      <div class="issue-card pass">
+        <div class="issue-section-name">deliverables <span class="issue-score">95/100 · PASS</span></div>
+        <div style="font-size:12px;color:var(--grey-600)">✓ Both deliverables captured — 10-12 slide deck and 1-page Recommended Moves brief with exactly 5 bullets. Formats and audience requirements preserved.</div>
+      </div>
+
+      <div class="issue-card">
+        <div class="issue-section-name">strategic_notes <span class="issue-score">82/100 · FLAG</span></div>
+        <div class="issue-row"><span class="issue-field">Source said</span><span class="issue-text">Client flagged concern about "tired creative tropes" and asked "what should we avoid copying?" — no specific examples given.</span></div>
+        <div class="issue-row"><span class="issue-field">Card says</span><span class="issue-text">Card invents specific watch-out categories: "sustainability virtue-signalling, generic lifestyle imagery, price-comparison framing" — none mentioned by client.</span></div>
+        <div class="issue-row"><span class="issue-field">Discrepancy</span><span class="issue-text">Specific creative tropes fabricated and presented as if derived from client signals.</span></div>
+        <div class="issue-row"><span class="issue-field">Impact</span><span class="issue-text">Moderate — research team may investigate specific patterns the client never identified, potentially at the expense of actual data signals.</span></div>
+      </div>
+
+      <div class="issue-card pass">
+        <div class="issue-section-name">completeness <span class="issue-score">90/100 · PASS</span></div>
+        <div class="issue-row"><span class="issue-field">Minor</span><span class="issue-text">Sarah's email treats "Paid Media" as a distinct third area alongside Paid Search and Social/Video. Card subsumes it rather than calling it out as its own analysis stream.</span></div>
+        <div class="issue-row"><span class="issue-field">Minor</span><span class="issue-text">Landing page analysis explicitly requested by Sarah under Paid Search scope — absent from the card.</span></div>
+        <div class="issue-row"><span class="issue-field">Impact</span><span class="issue-text">Low-moderate. Research team may miss dedicated landing page teardowns — a specific client request.</span></div>
+      </div>
+
+      <div class="why-card" style="margin-top:16px">
+        <div class="card-title">Why Opus as judge, not Sonnet?</div>
+        <div class="why-text">Sonnet generated the brief. Using the same model to judge its own output introduces a known bias — it tends to be more forgiving of its own mistakes. Opus has meaningfully deeper reasoning and catches subtle semantic issues Sonnet misses. For a document going to Red Bull or Lululemon, you want the best judge available. The cost difference is negligible at RightMetric's deal volume.</div>
+      </div>
+    </div>
+
+    <!-- ARCHITECTURE DETAIL -->
+    <div class="detail-content" id="detail-arch">
+      <div class="detail-header">
+        <div>
+          <div class="detail-step-label">Conceptual Blueprint</div>
+          <div class="detail-title">Architecture & Design Decisions</div>
+          <div class="detail-desc">Data mapping, tech stack rationale, and scaling notes for taking this POC to production.</div>
+        </div>
+        <span class="status-chip chip-info">POC → Production</span>
+      </div>
+
+      <!-- FULL FLOW -->
+      <div class="card">
+        <div class="card-title">Full Automation Flow</div>
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--grey-600);line-height:2;">
+          <div style="color:var(--navy);font-weight:600;">HubSpot deal → closed_won</div>
+          <div style="padding-left:16px;color:var(--grey-400);">↓ webhook POST → /api/onboard</div>
+          <div style="padding-left:16px;">Step 1 &nbsp;— Load & validate deal JSON</div>
+          <div style="padding-left:16px;">Step 2A — Extract 17 structured fields (config map)</div>
+          <div style="padding-left:16px;">Step 2B — Reconstruct activity thread (dynamic loop)</div>
+          <div style="padding-left:16px;">Step 2C — Scan for prompt injection (8 regex patterns)</div>
+          <div style="padding-left:16px;">Step 3 &nbsp;— Build LLM prompt (prompt.js)</div>
+          <div style="padding-left:16px;">Step 4 &nbsp;— Claude Sonnet generates Client Brief JSON</div>
+          <div style="padding-left:16px;">Step 5 &nbsp;— Structural validation (10 sections)</div>
+          <div style="padding-left:16px;">Step 6 &nbsp;— Code confidence scoring (0-100%)</div>
+          <div style="padding-left:16px;">Step 7 &nbsp;— Build Basecamp card</div>
+          <div style="padding-left:16px;">Step 8 &nbsp;— Opus judge (source vs output)</div>
+          <div style="padding-left:16px;color:var(--grey-400);">↓ POST to Basecamp API</div>
+          <div style="padding-left:16px;color:var(--grey-400);">↓ Slack notification → team</div>
+          <div style="color:var(--green);font-weight:600;">Card live — zero human involvement</div>
+        </div>
+      </div>
+
+      <!-- DATA MAPPING TABLE -->
+      <div class="card">
+        <div class="card-title">Data Mapping — HubSpot → Basecamp</div>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <thead>
+            <tr style="border-bottom:2px solid var(--grey-200);">
+              <th style="text-align:left;padding:8px 0;color:var(--grey-400);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;">HubSpot Source</th>
+              <th style="text-align:left;padding:8px 12px;color:var(--grey-400);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;">Extraction Method</th>
+              <th style="text-align:left;padding:8px 0;color:var(--grey-400);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;">Basecamp Card Field</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--grey-100);">
+              <td style="padding:10px 0;color:var(--grey-800);font-family:var(--font-mono);font-size:11px;">deal.company.name</td>
+              <td style="padding:10px 12px;"><span class="tag">Config map</span></td>
+              <td style="padding:10px 0;font-weight:500;">project_name · client</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--grey-100);">
+              <td style="padding:10px 0;color:var(--grey-800);font-family:var(--font-mono);font-size:11px;">deal.primary_contact</td>
+              <td style="padding:10px 12px;"><span class="tag">Config map</span></td>
+              <td style="padding:10px 0;font-weight:500;">primary_contact</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--grey-100);">
+              <td style="padding:10px 0;color:var(--grey-800);font-family:var(--font-mono);font-size:11px;">deal.key_fields.internal_owner</td>
+              <td style="padding:10px 12px;"><span class="tag">Config map</span></td>
+              <td style="padding:10px 0;font-weight:500;">internal_owner</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--grey-100);">
+              <td style="padding:10px 0;color:var(--grey-800);font-family:var(--font-mono);font-size:11px;">deal.key_fields.budget_range</td>
+              <td style="padding:10px 12px;"><span class="tag">Config map</span></td>
+              <td style="padding:10px 0;font-weight:500;">budget</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--grey-100);">
+              <td style="padding:10px 0;color:var(--grey-800);font-family:var(--font-mono);font-size:11px;">deal.key_fields.target_kickoff<br/>deal.key_fields.target_delivery</td>
+              <td style="padding:10px 12px;"><span class="tag">Config map</span></td>
+              <td style="padding:10px 0;font-weight:500;">timeline</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--grey-100);">
+              <td style="padding:10px 0;color:var(--grey-800);font-family:var(--font-mono);font-size:11px;">deal.key_fields.priority_competitors</td>
+              <td style="padding:10px 12px;"><span class="tag">Config map</span></td>
+              <td style="padding:10px 0;font-weight:500;">competitors</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--grey-100);">
+              <td style="padding:10px 0;color:var(--grey-800);font-family:var(--font-mono);font-size:11px;">activities[ ] emails + meetings</td>
+              <td style="padding:10px 12px;"><span class="tag blue">Dynamic loop</span></td>
+              <td style="padding:10px 0;font-weight:500;">LLM input only</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 0;color:var(--grey-800);font-family:var(--font-mono);font-size:11px;">LLM synthesis of all above</td>
+              <td style="padding:10px 12px;"><span class="tag purple">Claude Sonnet</span></td>
+              <td style="padding:10px 0;font-weight:500;">client_brief (10 sections)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TECH STACK -->
+      <div class="card">
+        <div class="card-title">Tech Stack Decisions</div>
+        <div class="data-row"><span class="data-key">Runtime</span><span class="data-val">Node.js — matches RightMetric's existing stack</span></div>
+        <div class="data-row"><span class="data-key">Generator</span><span class="data-val">claude-sonnet-4-6 — best instruction following for complex structured JSON output</span></div>
+        <div class="data-row"><span class="data-key">Judge</span><span class="data-val">claude-opus-4-6 — deeper reasoning for semantic evaluation, different capability level prevents self-evaluation bias</span></div>
+        <div class="data-row"><span class="data-key">Output format</span><span class="data-val">JSON schema enforced — consistent, parseable, maintainable across all deals</span></div>
+        <div class="data-row"><span class="data-key">Prompt ownership</span><span class="data-val">prompt.js — non-developers can update tone, criteria, or sections without touching pipeline logic</span></div>
+        <div class="data-row"><span class="data-key">Cost per deal</span><span class="data-val">~$0.04 — Sonnet generation + Opus judgment combined</span></div>
+      </div>
+
+      <!-- SCALING NOTES -->
+      <div class="why-card">
+        <div class="card-title">Scaling Notes — POC → Production</div>
+        <div class="why-text" style="line-height:1.8;">
+
+          <div style="margin-bottom:12px;">
+            <span style="color:#93C5FD;font-weight:600;">1. Modular pipeline</span><br/>
+            Each step is an isolated function. Swap Claude for GPT-4, change Basecamp to Notion, add new output formats — without touching the rest of the pipeline. prompt.js and processor.js have zero cross-dependencies.
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <span style="color:#93C5FD;font-weight:600;">2. Schema-driven output</span><br/>
+            The Client Brief is generated against a fixed JSON schema. If RightMetric adds new sections, update the schema in prompt.js — not the pipeline code. Validation in Step 5 catches any gaps automatically.
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <span style="color:#93C5FD;font-weight:600;">3. Idempotency</span><br/>
+            HubSpot sometimes fires the same webhook twice. Production implementation checks deal_id before creating a Basecamp card — update if exists, create if not. Prevents duplicate cards.
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <span style="color:#93C5FD;font-weight:600;">4. Two-layer quality gate</span><br/>
+            Code scoring (Step 6) is fast and deterministic — catches structural failures in milliseconds. Opus judge (Step 8) is semantic — catches meaning errors code can't see. Together they form a trust layer that can scale to any deal volume without human review on every card.
+          </div>
+
+          <div>
+            <span style="color:#93C5FD;font-weight:600;">5. Correction feedback loop</span><br/>
+            When a team member edits a Basecamp card, that correction should be logged with what changed and why. Over time the correction log becomes a signal for improving the prompt and tuning judge thresholds — the same principle as reinforcement learning from human feedback, applied at the pipeline level.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- WHAT'S SIMULATED -->
+      <div class="card">
+        <div class="card-title">POC vs Production</div>
+        <div class="data-row">
+          <span class="data-key">Trigger</span>
+          <span class="data-val"><span style="color:var(--yellow)">POC:</span> manual node processor.js &nbsp;|&nbsp; <span style="color:var(--green)">Prod:</span> HubSpot webhook</span>
+        </div>
+        <div class="data-row">
+          <span class="data-key">Deal data</span>
+          <span class="data-val"><span style="color:var(--yellow)">POC:</span> local JSON file &nbsp;|&nbsp; <span style="color:var(--green)">Prod:</span> HubSpot REST API</span>
+        </div>
+        <div class="data-row">
+          <span class="data-key">Basecamp</span>
+          <span class="data-val"><span style="color:var(--yellow)">POC:</span> output.json &nbsp;|&nbsp; <span style="color:var(--green)">Prod:</span> POST to Basecamp API</span>
+        </div>
+        <div class="data-row">
+          <span class="data-key">Notifications</span>
+          <span class="data-val"><span style="color:var(--yellow)">POC:</span> console only &nbsp;|&nbsp; <span style="color:var(--green)">Prod:</span> Slack webhook</span>
+        </div>
+        <div class="data-row">
+          <span class="data-key">Audit trail</span>
+          <span class="data-val"><span style="color:var(--yellow)">POC:</span> output.json &nbsp;|&nbsp; <span style="color:var(--green)">Prod:</span> S3 / Postgres keyed by deal_id</span>
+        </div>
+        <div class="data-row">
+          <span class="data-key">Caching</span>
+          <span class="data-val"><span style="color:var(--yellow)">POC:</span> not implemented &nbsp;|&nbsp; <span style="color:var(--green)">Prod:</span> Anthropic prompt caching — 90% savings on static tokens</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const STEPS = ['trigger', '1', '2a', '2b', '2c', '3', '4', '5', '6', '7', '8'];
+  const STEP_LABELS = {
+    'trigger': 'Deal closed in HubSpot — pipeline triggered',
+    '1': 'Step 1 — Loading and validating deal JSON...',
+    '2a': 'Step 2A — Extracting 17 structured fields...',
+    '2b': 'Step 2B — Reconstructing activity thread...',
+    '2c': 'Step 2C — Scanning for prompt injection...',
+    '3': 'Step 3 — Building production LLM prompt...',
+    '4': 'Step 4 — Calling Claude Sonnet API...',
+    '5': 'Step 5 — Validating brief structure...',
+    '6': 'Step 6 — Running confidence scoring...',
+    '7': 'Step 7 — Building Basecamp card...',
+    '8': 'Step 8 — Running LLM Judge (Opus)...'
+  };
+
+  const STEP_DELAYS = [400, 600, 700, 800, 600, 700, 2000, 600, 700, 700, 2200];
+
+  let currentStep = null;
+  let pipelineRunning = false;
+
+  function showStep(stepId) {
+    // Hide all detail panels
+    document.querySelectorAll('.detail-content').forEach(el => el.classList.remove('visible'));
+    document.querySelectorAll('.pipeline-step').forEach(el => el.classList.remove('active'));
+    document.getElementById('emptyState').style.display = 'none';
+
+    // Show selected
+    const detail = document.getElementById('detail-' + stepId);
+    const step = document.getElementById('step-' + stepId);
+    if (detail) detail.classList.add('visible');
+    if (step) step.classList.add('active');
+    currentStep = stepId;
+  }
+
+  async function runPipeline() {
+    if (pipelineRunning) return;
+    pipelineRunning = true;
+
+    // Reset all steps
+    STEPS.forEach(id => {
+      const el = document.getElementById('step-' + id);
+      if (el) {
+        el.classList.remove('complete', 'running', 'error');
+        const badge = document.getElementById('badge-' + id);
+        if (badge) { badge.className = 'step-badge badge-pending'; badge.textContent = id === 'trigger' ? 'Waiting' : 'Pending'; }
+      }
+    });
+
+    document.querySelectorAll('.step-connector').forEach(el => el.classList.remove('complete'));
+    document.getElementById('progressBar').style.width = '0%';
+    document.getElementById('emptyState').style.display = 'none';
+    document.querySelectorAll('.detail-content').forEach(el => el.classList.remove('visible'));
+    document.querySelectorAll('.pipeline-step').forEach(el => el.classList.remove('active'));
+
+    const runningEl = document.getElementById('runningIndicator');
+    const runningText = document.getElementById('runningText');
+    runningEl.classList.add('visible');
+
+    for (let i = 0; i < STEPS.length; i++) {
+      const id = STEPS[i];
+      const stepEl = document.getElementById('step-' + id);
+      const badge = document.getElementById('badge-' + id);
+
+      // Mark running
+      if (stepEl) stepEl.classList.add('running');
+      if (badge) { badge.className = 'step-badge badge-running'; badge.textContent = 'Running'; }
+      runningText.textContent = STEP_LABELS[id];
+
+      // Update progress
+      document.getElementById('progressBar').style.width = ((i / STEPS.length) * 100) + '%';
+
+      await delay(STEP_DELAYS[i]);
+
+      // Mark complete
+      if (stepEl) { stepEl.classList.remove('running'); stepEl.classList.add('complete'); }
+
+      // Badge text
+      const badgeTexts = {
+        'trigger': 'Triggered',
+        '1': '✓ Valid',
+        '2a': '✓ 17 fields',
+        '2b': '✓ 5 activities',
+        '2c': '✓ Clean',
+        '3': '✓ 12,136 chars',
+        '4': '✓ Generated',
+        '5': '✓ Valid',
+        '6': '✓ 98%',
+        '7': '✓ Card ready',
+        '8': '✅ 90% · Approved'
+      };
+
+      if (badge) {
+        badge.textContent = badgeTexts[id] || '✓ Done';
+        badge.className = 'step-badge badge-done';
+      }
+
+      // Complete connector
+      const conn = document.getElementById('conn-' + (i + 1));
+      if (conn) conn.classList.add('complete');
+
+      // Auto-show step detail
+      showStep(id);
+
+      // Small pause between steps
+      if (i < STEPS.length - 1) await delay(200);
+    }
+
+    document.getElementById('progressBar').style.width = '100%';
+    runningEl.classList.remove('visible');
+    pipelineRunning = false;
+  }
+
+  function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  function toggleActivity(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.chevron');
+    body.classList.toggle('open');
+    if (body.classList.contains('open')) {
+      chevron.style.transform = 'rotate(180deg)';
+    } else {
+      chevron.style.transform = '';
+    }
+  }
+
+  function toggleBrief(header) {
+    const body = header.nextElementSibling;
+    body.classList.toggle('open');
+    const chevron = header.querySelector('.chevron');
+    if (body.classList.contains('open')) {
+      chevron.style.transform = 'rotate(180deg)';
+    } else {
+      chevron.style.transform = '';
+    }
+  }
+</script>
+
+</body>
+</html>

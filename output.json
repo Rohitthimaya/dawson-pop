@@ -1,0 +1,340 @@
+{
+  "meta": {
+    "deal_id": "D-10482",
+    "company": "Earth's Own",
+    "processed_at": "2026-04-15T20:02:34.660Z",
+    "pipeline_version": "1.0.0"
+  },
+  "security": {
+    "injectionFlagged": false,
+    "flaggedPatterns": []
+  },
+  "validation": {
+    "valid": true,
+    "issues": []
+  },
+  "confidence": {
+    "overall": 95,
+    "sections": {
+      "client_overview": {
+        "score": 100,
+        "note": "Company name and contact verified against source"
+      },
+      "competitor_scope": {
+        "score": 100,
+        "note": "All must-have competitors verified against source"
+      },
+      "timeline": {
+        "score": 100,
+        "note": "Kickoff and delivery dates verified against source"
+      },
+      "budget": {
+        "score": 100,
+        "note": "Budget figures verified against source"
+      },
+      "primary_questions": {
+        "score": 100,
+        "note": "Research questions reference expected channels and topics"
+      },
+      "strategic_notes": {
+        "score": 71,
+        "note": "Recommended moves may be too generic — review for hallucination"
+      }
+    },
+    "flag": "✓ Above threshold — brief looks grounded and ready for internal review"
+  },
+  "judgment": {
+    "overall_score": 88,
+    "overall_verdict": "needs_review",
+    "passed": true,
+    "summary": "The card is a strong and largely faithful representation of the deal data, but it omits the explicitly requested 'Recommended Moves for Earth's Own' section as a named deliverable, understates the specificity of the deck format (10–12 slides), and fails to capture Daniel Park's contact details and role as a secondary stakeholder.",
+    "sections": {
+      "client_info": {
+        "score": 82,
+        "verdict": "flag",
+        "verified": "Client name 'Earth's Own' is correct. Primary contact 'Sarah Lee' is correct. Internal owner 'Alex (Sales)' is correct. Region 'Canada' is correctly reflected throughout the card. Industry context (plant-based beverage / CPG) is faithfully captured.",
+        "issues": [
+          {
+            "source_said": "Daniel Park <daniel.park@earthsown.example> is CC'd on the initial email (A-9001), attends the scoping call (A-9004), and sends a standalone email (A-9005) adding leadership context.",
+            "card_says": "Daniel Park is mentioned only in the 'how_research_used' narrative as an 'internal champion' but is not listed as a secondary contact, and his title/email are absent from the card.",
+            "discrepancy": "Daniel Park is a confirmed stakeholder who actively shaped the brief, yet the card has no structured contact field for him and omits his email. The card's primary_contact field lists only Sarah Lee.",
+            "impact": "If comms are routed only to Sarah Lee, Daniel Park — who provided specific leadership requirements — may be left out of kickoff invitations, review cycles, or delivery distribution, risking misalignment."
+          },
+          {
+            "source_said": "Sarah Lee's title is 'Senior Brand Manager' and her email is sarah.lee@earthsown.example (structured fields and emails).",
+            "card_says": "Primary contact is listed as 'Sarah Lee' with no title or email.",
+            "discrepancy": "Contact title and email are present in the source data but missing from the card.",
+            "impact": "Minor operational risk — team members needing to reach Sarah would have to look up her details elsewhere, and the title provides useful context for tone-calibrating deliverables."
+          }
+        ]
+      },
+      "competitor_scope": {
+        "score": 95,
+        "verdict": "pass",
+        "verified": "Must-have competitors (Oatly, Califia Farms) and nice-to-have (Silk) are correctly distinguished. The card preserves the nuance from A-9003 that Silk is included 'mostly for paid search comparisons' — the channel_notes field states 'Silk is included primarily for paid search benchmarking and should not anchor the video or social analysis.' Deprioritization guidance (Silk scoped down first if resource-constrained) is present. All three competitors from the deal's structured fields are accounted for.",
+        "issues": []
+      },
+      "channel_priorities": {
+        "score": 90,
+        "verdict": "pass",
+        "verified": "Primary channels (Paid Search, YouTube) match A-9003. Secondary channels (Instagram, TikTok) match A-9003. Display deprioritization is correctly captured with the caveat about meaningful spikes, faithfully reflecting Sarah's email: 'We're less focused on display unless you see a meaningful spike.' The trend window preference is captured: the objectives reference 'past 12 months' and the timeline constraints note mentions directional spend, consistent with the client's '12 months ideal, 6 months if heavy' preference from A-9003.",
+        "issues": [
+          {
+            "source_said": "Sarah Lee (A-9003): 'Trend window: last 12 months is ideal, but if that's heavy, last 6 months is fine.'",
+            "card_says": "Objectives reference 'over the past 12 months' but the fallback option of 6 months is not mentioned anywhere in the card.",
+            "discrepancy": "The client-approved fallback of a 6-month window if resources are constrained is omitted, making the 12-month window appear as the only acceptable scope.",
+            "impact": "If the research team hits resource or data constraints, they may not know the client pre-approved a 6-month window as acceptable, potentially causing unnecessary scope escalation or timeline pressure."
+          }
+        ]
+      },
+      "timeline_and_budget": {
+        "score": 95,
+        "verdict": "pass",
+        "verified": "Kickoff '2026-03-10' is exact. Delivery '2026-04-15' is exact. Budget 'CAD 40,000–60,000' is correct including currency. The May 15 launch date is captured as a key milestone. The constraint that directional spend ranges are acceptable (rather than exact figures) is captured in the timeline constraints note, matching the meeting notes (A-9004): 'They prefer directional spend ranges rather than exact figures.' The tight timeline is flagged.",
+        "issues": []
+      },
+      "deliverables": {
+        "score": 72,
+        "verdict": "flag",
+        "verified": "The card captures the general deliverable categories: a deck, a strategic summary, and a competitive analysis. The 'leadership-ready' tone requirement is reflected in the brief_summary narrative.",
+        "issues": [
+          {
+            "source_said": "Meeting notes (A-9004): '10–12 slide deck (executive summary + key findings)'",
+            "card_says": "Deliverables list includes 'Executive presentation deck' with no slide count or structural specification.",
+            "discrepancy": "The agreed slide count of 10–12 slides and the specified structure (executive summary + key findings) are not captured in the deliverables array.",
+            "impact": "The research team may produce a deck of inappropriate length — either too short (missing depth) or too long (violating the concise, leadership-ready format the client requested), leading to revision cycles that strain the tight timeline."
+          },
+          {
+            "source_said": "Meeting notes (A-9004): '1-page client brief / strategic implications section'",
+            "card_says": "Deliverables list includes 'Strategic insights summary' with no page count or format specification.",
+            "discrepancy": "The 1-page format constraint for the strategic implications brief is not captured.",
+            "impact": "Without the 1-page constraint, the team may produce a multi-page document that doesn't meet the concise, leadership-ready standard the client expects."
+          },
+          {
+            "source_said": "Daniel Park (A-9005): 'If possible, include a short section called \"Recommended Moves for Earth's Own\" with 5 bullets.'",
+            "card_says": "The card includes a 'recommended_moves' array with 5 items in the brief_summary, but this is framed as research hypotheses for the RightMetric team, not as a named deliverable section for the client.",
+            "discrepancy": "Daniel Park explicitly requested a client-facing section titled 'Recommended Moves for Earth's Own' with 5 bullets to be included in the deliverables. The card repurposes this as internal research guidance rather than capturing it as a committed deliverable section within the deck or brief.",
+            "impact": "The research team may not include this specifically named section in the final deliverable. Since Daniel Park — a leadership-facing stakeholder — requested it by name, its absence could undermine client confidence and require last-minute rework."
+          }
+        ]
+      },
+      "strategic_notes": {
+        "score": 92,
+        "verdict": "pass",
+        "verified": "Leadership priorities from Daniel Park's email (A-9005) are captured: channel allocation ('Where should we place our bets?'), messaging effectiveness ('What messages are landing?' across taste, health, sustainability, price/value), and creative differentiation ('What should we avoid copying?' / tired creative tropes). The success criteria of 3–5 actionable implications from A-9004 is reflected in the strategic objective. The recommended_moves are correctly framed as hypotheses to investigate/test rather than as conclusions (using language like 'Investigate whether,' 'Test the hypothesis that,' 'Research should determine whether'). The four messaging dimensions (taste, health, sustainability, price/value) from A-9005 are all captured.",
+        "issues": []
+      },
+      "completeness": {
+        "score": 85,
+        "verdict": "flag",
+        "verified": "The card captures: deal context, competitors with correct tiering, channels with correct prioritization, timeline, budget, strategic leadership priorities, success criteria framing, display deprioritization caveat, directional spend preference, May 15 launch date, and the Canada-only geographic scope.",
+        "issues": [
+          {
+            "source_said": "Structured fields include: contact_title: Senior Brand Manager, contact_email: sarah.lee@earthsown.example, deal_id: D-10482, company_id: C-7781, close_date: 2026-02-24, deal_stage: closed_won.",
+            "card_says": "None of these structured metadata fields appear in the card.",
+            "discrepancy": "The card omits deal_id, company_id, close_date, deal_stage, contact_title, and contact_email. While some of these are administrative, contact_email and contact_title are operationally useful.",
+            "impact": "Low-to-moderate — the deal metadata would help with CRM traceability and the contact details are needed for operational communications. Their absence forces team members to look up information elsewhere."
+          },
+          {
+            "source_said": "Sarah Lee (A-9001): mentions 'landing pages' as part of paid search analysis scope: 'brand vs generic keywords, messaging themes, landing pages.'",
+            "card_says": "Research questions and objectives reference keyword strategies and messaging themes for paid search but do not explicitly mention landing page analysis.",
+            "discrepancy": "Landing page analysis — explicitly requested as part of the paid search scope — is not mentioned in the card.",
+            "impact": "The research team may omit competitor landing page analysis from the paid search workstream, missing a deliverable element the client specifically requested."
+          }
+        ]
+      }
+    }
+  },
+  "basecamp_card": {
+    "project_name": "Earth's Own – Competitive Intelligence Report",
+    "client": "Earth's Own",
+    "primary_contact": "Sarah Lee",
+    "internal_owner": "Alex (Sales)",
+    "budget": "CAD 40,000–60,000",
+    "timeline": "Kickoff 2026-03-10 — Delivery 2026-04-15",
+    "competitors": "Oatly, Califia Farms, Silk",
+    "deliverables": [
+      "Competitive digital marketing analysis",
+      "Executive presentation deck",
+      "Strategic insights summary"
+    ],
+    "client_brief": {
+      "header": {
+        "project_name": "Earth's Own – Competitive Digital Intelligence: Oat Milk Launch",
+        "client": "Earth's Own",
+        "client_key_contact": "Sarah Lee, Senior Brand Manager",
+        "additional_stakeholders": "Daniel Park (Earth's Own) — additional stakeholder, role not confirmed; likely marketing or strategy lead based on involvement in scoping and leadership alignment",
+        "prepared_by": "RightMetric Automated Onboarding Agent",
+        "hours_allocation": "Not confirmed — requires internal scoping based on CAD 40,000–60,000 budget range and two-channel primary analysis across a 12-month trend window"
+      },
+      "section_1_client_and_brand": "Earth's Own is a Canadian plant-based beverage brand. This project covers the oat milk product line, specifically in support of a national Canadian launch targeting mid-May 2026. The brand is competing in a category dominated by internationally scaled players and is seeking to sharpen its go-to-market positioning before committing media spend.",
+      "section_2_project_overview": "This research engagement exists to equip Earth's Own leadership with a credible, data-grounded view of how primary competitors — Oatly and Califia Farms — are activating digitally in the Canadian market, with secondary reference to Silk. The findings will directly inform three pre-launch decisions: channel investment allocation, messaging strategy, and creative direction. Outputs must be ready before the May 2026 launch window, giving leadership sufficient lead time to act on research implications.",
+      "section_3_objectives": [
+        "Competitive Objective: Map the paid search and paid video investment patterns of Oatly and Califia Farms in Canada over the past 12 months, identifying directional spend trends, keyword strategies, and any detectable campaign surges.",
+        "Content Objective: Identify the creative and messaging patterns driving performance on YouTube, Instagram, and TikTok for priority competitors — including recurring themes across taste, health, sustainability, and value positioning — and flag formats or tropes that appear saturated.",
+        "Strategic Objective: Synthesize competitive findings into 3–5 actionable strategic implications that guide Earth's Own's channel prioritization, messaging angle selection, and creative approach for the oat milk launch."
+      ],
+      "section_4_research_questions": {
+        "questions": [
+          "To what extent are Oatly and Califia Farms increasing paid search investment in Canada, and what brand versus generic keyword strategies and messaging themes are emerging across their search activity?",
+          "What creative patterns, topic clusters, and creator partnerships are generating measurable engagement for priority competitors on YouTube, and to a lesser degree on Instagram and TikTok, over the analysis window?",
+          "Are there identifiable spikes in competitor paid media spend, organic traffic, or video view volume that indicate coordinated campaign pushes — and if so, what timing, channels, and messages are associated with those spikes?",
+          "Across the messaging dimensions of taste, health, sustainability, and price-value, which angles appear most actively claimed by competitors — and where does a positioning gap potentially exist for Earth's Own?",
+          "What channel or creative investments appear absent or underdeveloped among competitors, and where might Earth's Own find disproportionate opportunity relative to the competitive set?"
+        ],
+        "data_analysis_timeframe": "Primary window: last 12 months. If data availability or scope constraints require compression, a minimum of the last 6 months is acceptable, provided trend directionality remains credible.",
+        "how_research_will_be_used": "Findings will be presented to Earth's Own marketing leadership to inform go-to-market channel investment decisions, messaging strategy, and creative guardrails ahead of the national oat milk launch targeting May 15, 2026. Both Sarah Lee and Daniel Park are the internal champions responsible for translating research into leadership recommendations.",
+        "deliverables": [
+          "Executive Presentation Deck (10–12 slides): Covers competitive landscape overview, paid search findings, video and social creative analysis, spend trend signals, and a synthesized strategic implications section with 3–5 actionable 'so what' takeaways. Designed for senior leadership consumption and internal sharing.",
+          "One-Page Strategic Summary: A standalone brief capturing key findings and a 'Recommended Moves for Earth's Own' section with 5 directional bullets — intended for leadership review without requiring the full deck."
+        ],
+        "competitor_scope": {
+          "must_have": [
+            "Oatly",
+            "Califia Farms"
+          ],
+          "nice_to_have": [
+            "Silk"
+          ],
+          "channel_notes": "Silk is included primarily for paid search benchmarking and should not anchor the video or social analysis. Oatly and Califia Farms are the primary competitive subjects across all channels. If resource constraints require deprioritization, Silk coverage should be scoped down first."
+        },
+        "channels": {
+          "primary": [
+            "Paid Search",
+            "YouTube"
+          ],
+          "secondary": [
+            "Instagram",
+            "TikTok"
+          ],
+          "excluded": "Display advertising is deprioritized and should only be flagged if research surfaces a materially significant spend spike or campaign signal that warrants leadership attention. No other channels were identified as in scope."
+        }
+      },
+      "section_6_project_timeline": {
+        "kickoff": "2026-03-10",
+        "delivery": "2026-04-15",
+        "key_milestone": "Earth's Own national oat milk launch targeting May 15, 2026 — all deliverables must be in client hands by April 15 to allow sufficient time for leadership review and go-to-market decisions.",
+        "constraints": "Timeline is client-described as tight with no buffer communicated beyond the April 15 delivery date. No out-of-office periods or internal review dependencies were confirmed; internal scoping team should validate milestone checkpoints at kickoff. Directional spend estimates are acceptable in lieu of exact figures, which reduces data sourcing complexity and supports timeline feasibility."
+      },
+      "section_7_key_assumptions": {
+        "out_of_scope": [
+          "Display advertising analysis, unless a significant anomalous spend signal is detected that warrants flagging to the client.",
+          "Markets outside Canada — this engagement is scoped exclusively to Canadian digital activity and Canadian competitive behavior.",
+          "Owned/organic search (SEO) performance and website analytics for competitors are not confirmed as in scope and should not be included without client confirmation.",
+          "Primary consumer research, surveys, or audience segmentation analysis — this is a competitive digital intelligence project, not a consumer insights study."
+        ],
+        "revisions": "Not confirmed — to be agreed at kickoff. Given the tight timeline between delivery (April 15) and the client's launch window (May 15), revision rounds should be scoped conservatively. Recommend confirming maximum one round of revisions at kickoff to protect delivery integrity."
+      },
+      "section_8_additional_information": {
+        "leadership_priorities": [
+          "Channel allocation decision: Leadership requires a clear, evidence-grounded answer to where Earth's Own should concentrate media investment — Paid Search, YouTube, or Social — based on where competitors are winning and where gaps exist.",
+          "Messaging effectiveness: Leadership wants to understand which thematic angles — taste, health, sustainability, or price-value — are actively owned by competitors and which remain available or underclaimed for Earth's Own to occupy.",
+          "Creative differentiation: Leadership has explicitly flagged a desire to identify overused or tired creative tropes in the category so Earth's Own can avoid replicating ineffective or commoditized approaches in its launch creative."
+        ],
+        "recommended_moves": [
+          "Investigate whether Oatly and Califia Farms are concentrating paid search investment on generic oat milk category keywords versus brand-defense terms — if generic keyword share is high, this may indicate an acquisition-led search strategy that Earth's Own could counter with targeted conquest or category-capture tactics ahead of the May launch.",
+          "Test the hypothesis that sustainability messaging has become a saturated creative territory among the primary competitive set — if research confirms overuse of environmental and eco-credential themes on YouTube and social, Earth's Own may have a differentiated opportunity to lead with taste or functional health positioning instead.",
+          "Investigate whether TikTok represents an underinvested channel for Oatly and Califia Farms relative to their YouTube spend — if competitor presence on TikTok is thin or low-production, this could signal a first-mover opportunity for Earth's Own to establish category presence with a younger Canadian audience before the launch.",
+          "Research should determine whether recent spikes in competitor video view counts or paid media activity cluster around specific seasonal moments, retail events, or product launches — understanding the timing patterns of competitor campaign surges will help Earth's Own sequence its own launch activation more strategically within the May window.",
+          "Prioritize identifying creator and talent partnership patterns for Oatly and Califia Farms on YouTube and Instagram if research confirms that influencer-led content is generating outsized engagement relative to brand-produced content — this would indicate that Earth's Own should evaluate a creator-led approach as a core channel tactic rather than a secondary one for the oat milk launch."
+        ],
+        "creative_watch_outs": "The client has flagged a desire to explicitly avoid replicating creative patterns that are overused or ineffective within the plant-based beverage category. Research should actively surface and catalogue recurring visual formats, narrative structures, and messaging tropes appearing across competitor content — particularly on YouTube and Instagram — so the Earth's Own creative team can treat these as a 'do not copy' reference list during campaign development.",
+        "tone_and_format": "All deliverables must be leadership-ready and structured for an executive audience that requires clear 'so what' framing, not raw data or chart-heavy reporting. Each key finding should be accompanied by a direct strategic implication. The one-page summary and the deck's final section must each include a clearly labeled 'Recommended Moves for Earth's Own' section with exactly 5 directional bullets. The client has indicated that directional spend estimates are acceptable as long as the underlying trend logic is credible and defensible."
+      }
+    },
+    "agent_meta": {
+      "generated_at": "2026-04-15T20:01:42.345Z",
+      "pipeline_version": "1.0.0",
+      "brief_valid": true,
+      "confidence_score": "95%",
+      "confidence_flag": "✓ Above threshold — brief looks grounded and ready for internal review",
+      "requires_human_review": false,
+      "judge_verdict": "needs_review",
+      "judge_score": "88/100"
+    }
+  },
+  "client_brief": {
+    "header": {
+      "project_name": "Earth's Own – Competitive Digital Intelligence: Oat Milk Launch",
+      "client": "Earth's Own",
+      "client_key_contact": "Sarah Lee, Senior Brand Manager",
+      "additional_stakeholders": "Daniel Park (Earth's Own) — additional stakeholder, role not confirmed; likely marketing or strategy lead based on involvement in scoping and leadership alignment",
+      "prepared_by": "RightMetric Automated Onboarding Agent",
+      "hours_allocation": "Not confirmed — requires internal scoping based on CAD 40,000–60,000 budget range and two-channel primary analysis across a 12-month trend window"
+    },
+    "section_1_client_and_brand": "Earth's Own is a Canadian plant-based beverage brand. This project covers the oat milk product line, specifically in support of a national Canadian launch targeting mid-May 2026. The brand is competing in a category dominated by internationally scaled players and is seeking to sharpen its go-to-market positioning before committing media spend.",
+    "section_2_project_overview": "This research engagement exists to equip Earth's Own leadership with a credible, data-grounded view of how primary competitors — Oatly and Califia Farms — are activating digitally in the Canadian market, with secondary reference to Silk. The findings will directly inform three pre-launch decisions: channel investment allocation, messaging strategy, and creative direction. Outputs must be ready before the May 2026 launch window, giving leadership sufficient lead time to act on research implications.",
+    "section_3_objectives": [
+      "Competitive Objective: Map the paid search and paid video investment patterns of Oatly and Califia Farms in Canada over the past 12 months, identifying directional spend trends, keyword strategies, and any detectable campaign surges.",
+      "Content Objective: Identify the creative and messaging patterns driving performance on YouTube, Instagram, and TikTok for priority competitors — including recurring themes across taste, health, sustainability, and value positioning — and flag formats or tropes that appear saturated.",
+      "Strategic Objective: Synthesize competitive findings into 3–5 actionable strategic implications that guide Earth's Own's channel prioritization, messaging angle selection, and creative approach for the oat milk launch."
+    ],
+    "section_4_research_questions": {
+      "questions": [
+        "To what extent are Oatly and Califia Farms increasing paid search investment in Canada, and what brand versus generic keyword strategies and messaging themes are emerging across their search activity?",
+        "What creative patterns, topic clusters, and creator partnerships are generating measurable engagement for priority competitors on YouTube, and to a lesser degree on Instagram and TikTok, over the analysis window?",
+        "Are there identifiable spikes in competitor paid media spend, organic traffic, or video view volume that indicate coordinated campaign pushes — and if so, what timing, channels, and messages are associated with those spikes?",
+        "Across the messaging dimensions of taste, health, sustainability, and price-value, which angles appear most actively claimed by competitors — and where does a positioning gap potentially exist for Earth's Own?",
+        "What channel or creative investments appear absent or underdeveloped among competitors, and where might Earth's Own find disproportionate opportunity relative to the competitive set?"
+      ],
+      "data_analysis_timeframe": "Primary window: last 12 months. If data availability or scope constraints require compression, a minimum of the last 6 months is acceptable, provided trend directionality remains credible.",
+      "how_research_will_be_used": "Findings will be presented to Earth's Own marketing leadership to inform go-to-market channel investment decisions, messaging strategy, and creative guardrails ahead of the national oat milk launch targeting May 15, 2026. Both Sarah Lee and Daniel Park are the internal champions responsible for translating research into leadership recommendations.",
+      "deliverables": [
+        "Executive Presentation Deck (10–12 slides): Covers competitive landscape overview, paid search findings, video and social creative analysis, spend trend signals, and a synthesized strategic implications section with 3–5 actionable 'so what' takeaways. Designed for senior leadership consumption and internal sharing.",
+        "One-Page Strategic Summary: A standalone brief capturing key findings and a 'Recommended Moves for Earth's Own' section with 5 directional bullets — intended for leadership review without requiring the full deck."
+      ],
+      "competitor_scope": {
+        "must_have": [
+          "Oatly",
+          "Califia Farms"
+        ],
+        "nice_to_have": [
+          "Silk"
+        ],
+        "channel_notes": "Silk is included primarily for paid search benchmarking and should not anchor the video or social analysis. Oatly and Califia Farms are the primary competitive subjects across all channels. If resource constraints require deprioritization, Silk coverage should be scoped down first."
+      },
+      "channels": {
+        "primary": [
+          "Paid Search",
+          "YouTube"
+        ],
+        "secondary": [
+          "Instagram",
+          "TikTok"
+        ],
+        "excluded": "Display advertising is deprioritized and should only be flagged if research surfaces a materially significant spend spike or campaign signal that warrants leadership attention. No other channels were identified as in scope."
+      }
+    },
+    "section_6_project_timeline": {
+      "kickoff": "2026-03-10",
+      "delivery": "2026-04-15",
+      "key_milestone": "Earth's Own national oat milk launch targeting May 15, 2026 — all deliverables must be in client hands by April 15 to allow sufficient time for leadership review and go-to-market decisions.",
+      "constraints": "Timeline is client-described as tight with no buffer communicated beyond the April 15 delivery date. No out-of-office periods or internal review dependencies were confirmed; internal scoping team should validate milestone checkpoints at kickoff. Directional spend estimates are acceptable in lieu of exact figures, which reduces data sourcing complexity and supports timeline feasibility."
+    },
+    "section_7_key_assumptions": {
+      "out_of_scope": [
+        "Display advertising analysis, unless a significant anomalous spend signal is detected that warrants flagging to the client.",
+        "Markets outside Canada — this engagement is scoped exclusively to Canadian digital activity and Canadian competitive behavior.",
+        "Owned/organic search (SEO) performance and website analytics for competitors are not confirmed as in scope and should not be included without client confirmation.",
+        "Primary consumer research, surveys, or audience segmentation analysis — this is a competitive digital intelligence project, not a consumer insights study."
+      ],
+      "revisions": "Not confirmed — to be agreed at kickoff. Given the tight timeline between delivery (April 15) and the client's launch window (May 15), revision rounds should be scoped conservatively. Recommend confirming maximum one round of revisions at kickoff to protect delivery integrity."
+    },
+    "section_8_additional_information": {
+      "leadership_priorities": [
+        "Channel allocation decision: Leadership requires a clear, evidence-grounded answer to where Earth's Own should concentrate media investment — Paid Search, YouTube, or Social — based on where competitors are winning and where gaps exist.",
+        "Messaging effectiveness: Leadership wants to understand which thematic angles — taste, health, sustainability, or price-value — are actively owned by competitors and which remain available or underclaimed for Earth's Own to occupy.",
+        "Creative differentiation: Leadership has explicitly flagged a desire to identify overused or tired creative tropes in the category so Earth's Own can avoid replicating ineffective or commoditized approaches in its launch creative."
+      ],
+      "recommended_moves": [
+        "Investigate whether Oatly and Califia Farms are concentrating paid search investment on generic oat milk category keywords versus brand-defense terms — if generic keyword share is high, this may indicate an acquisition-led search strategy that Earth's Own could counter with targeted conquest or category-capture tactics ahead of the May launch.",
+        "Test the hypothesis that sustainability messaging has become a saturated creative territory among the primary competitive set — if research confirms overuse of environmental and eco-credential themes on YouTube and social, Earth's Own may have a differentiated opportunity to lead with taste or functional health positioning instead.",
+        "Investigate whether TikTok represents an underinvested channel for Oatly and Califia Farms relative to their YouTube spend — if competitor presence on TikTok is thin or low-production, this could signal a first-mover opportunity for Earth's Own to establish category presence with a younger Canadian audience before the launch.",
+        "Research should determine whether recent spikes in competitor video view counts or paid media activity cluster around specific seasonal moments, retail events, or product launches — understanding the timing patterns of competitor campaign surges will help Earth's Own sequence its own launch activation more strategically within the May window.",
+        "Prioritize identifying creator and talent partnership patterns for Oatly and Califia Farms on YouTube and Instagram if research confirms that influencer-led content is generating outsized engagement relative to brand-produced content — this would indicate that Earth's Own should evaluate a creator-led approach as a core channel tactic rather than a secondary one for the oat milk launch."
+      ],
+      "creative_watch_outs": "The client has flagged a desire to explicitly avoid replicating creative patterns that are overused or ineffective within the plant-based beverage category. Research should actively surface and catalogue recurring visual formats, narrative structures, and messaging tropes appearing across competitor content — particularly on YouTube and Instagram — so the Earth's Own creative team can treat these as a 'do not copy' reference list during campaign development.",
+      "tone_and_format": "All deliverables must be leadership-ready and structured for an executive audience that requires clear 'so what' framing, not raw data or chart-heavy reporting. Each key finding should be accompanied by a direct strategic implication. The one-page summary and the deck's final section must each include a clearly labeled 'Recommended Moves for Earth's Own' section with exactly 5 directional bullets. The client has indicated that directional spend estimates are acceptable as long as the underlying trend logic is credible and defensible."
+    }
+  }
+}
